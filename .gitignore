@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+backend/.venv/
+venv/
+.venv/
+.pytest_cache/
+
+# uploads / results (runtime)
+backend/uploads/
+backend/results/
+*.docx
+
+# 测试稿与浏览器自动化产物
+*.md.bak
+frontend/.playwright-cli/
+.playwright-cli/
+*.log
+
+# 本地配置与凭据（绝不提交）
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+cookies*.json
+
+# frontend build
+frontend/dist/
+frontend/node_modules/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

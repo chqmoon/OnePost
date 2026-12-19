@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnePost · 文档压缩工位</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235eead4'/><text x='16' y='22' font-size='16' font-weight='bold' text-anchor='middle' fill='%2308201c'>OP</text></svg>" />
+  <script>
+    // 在样式生效前定好主题，避免闪一下暗色（本地偏好优先，默认暗色）
+    try {
+      var t = localStorage.getItem('onepost-theme');
+      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">O<span>P</span></div>
+        <div class="brand-text">
+          <div class="brand-name">OnePost</div>
+          <div class="brand-sub">内容生产线 · 压缩工位</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="status-pill" id="healthPill"><span class="dot"></span>Connecting</span>
+        <button class="theme-toggle" id="themeToggle" type="button" title="切换到明亮主题" aria-label="切换到明亮主题">
+          <!-- 月亮（暗色时显示，点击切到亮色） -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <!-- 太阳（亮色时显示，点击切到暗色） -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <h1>把图文压到目标大小，<em>尽量不损失画质</em></h1>
+        <p>支持 docx 直接压缩，或 Markdown 自动转 docx 再压缩。给一个目标体积，自适应算法在画质与体积之间找最优解。文件只在你自己的服务器上处理。</p>
+      </section>
+
+      <div class="workspace">
+        <!-- 左侧：输入 -->
+        <div class="panel input-panel">
+          <div class="panel-head">
+            <span class="step-num">1</span>
+            <h2>选择文档</h2>
+          </div>
+
+          <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="输入类型">
+            <button class="mode-tab active" data-mode="docx" role="tab" aria-selected="true">docx 压缩</button>
+            <button class="mode-tab" data-mode="md" role="tab" aria-selected="false">Markdown 转换</button>
+          </div>
+
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="点击或拖拽上传文件">
+            <div class="dz-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="dz-title" id="dzTitle">拖拽 docx 到这里</div>
+            <div class="dz-hint" id="dzHint">或 <span class="link">点击选择文件</span> · 支持 .docx</div>
+            <input type="file" id="fileInput" accept=".docx" hidden />
+          </div>
+
+          <div class="file-card" id="fileCard" hidden>
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <polyline points="9 15 11 17 15 13"/>
+              </svg>
+            </div>
+            <div class="file-meta">
+              <div class="file-name" id="fileName">—</div>
+              <div class="file-stats" id="fileStats">—</div>
+            </div>
+            <button class="file-remove" id="fileRemove" title="移除文件" aria-label="移除文件">×</button>
+          </div>
+
+          <div class="analyze-strip" id="analyzeStrip" hidden>
+            <div class="an-item"><span class="an-val" id="anSize">—</span><span class="an-label">原始大小</span></div>
+            <div class="an-item"><span class="an-val" id="anImgs">—</span><span class="an-label">图片数量</span></div>
+            <div class="an-item"><span class="an-val" id="anRatio">—</span><span class="an-label">图片占比</span></div>
+          </div>
+
+          <div class="panel-head second">
+            <span class="step-num">2</span>
+            <h2 id="step2Title">目标大小</h2>
+          </div>
+
+          <div class="convert-modes" id="convertModes" hidden role="group" aria-label="转换方式">
+            <button type="button" class="convert-mode active" data-convert="target">压缩到目标</button>
+            <button type="button" class="convert-mode" data-convert="lossless">无损转换</button>
+          </div>
+
+          <div class="lossless-note" id="losslessNote" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>原图直接嵌入，不做任何压缩，画质零损失。输出体积取决于图片本身。</span>
+          </div>
+
+          <div id="targetControls">
+            <div class="presets" id="presets">
+              <button class="preset" data-mb="15"><span class="preset-name">B站专栏</span><span class="preset-size">15 MB</span></button>
+              <button class="preset" data-mb="10"><span class="preset-name">公众号</span><span class="preset-size">10 MB</span></button>
+              <button class="preset" data-mb="20"><span class="preset-name">知乎 / 掘金</span><span class="preset-size">20 MB</span></button>
+            </div>
+
+            <div class="target-row">
+              <label for="targetInput">自定义目标</label>
+              <div class="target-input-wrap">
+                <input type="number" id="targetInput" min="0.1" max="500" step="0.5" value="15" />
+                <span class="unit">MB</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="startBtn" disabled>
+            <span class="btn-label">开始压缩</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+        <!-- 右侧：结果 -->
+        <div class="panel result-panel">
+          <div class="panel-head">
+            <span class="step-num ghost">3</span>
+            <h2>压缩结果</h2>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="6" width="30" height="42" rx="3"/>
+                <path d="M20 16h18M20 24h18M20 32h12"/>
+                <path d="M44 40l6 6 10-12" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="empty-title">等待任务</div>
+            <div class="empty-hint">上传文档并设置目标大小后，结果会显示在这里</div>
+          </div>
+
+          <div class="working-state" id="workingState" hidden>
+            <div class="spinner"></div>
+            <div class="work-phase" id="workPhase">准备中…</div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="work-pct" id="workPct">0%</div>
+            <div class="work-note">正在逐图搜索最优画质，大文件可能需要十几秒</div>
+          </div>
+
+          <div class="done-state" id="doneState" hidden>
+            <div class="success-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div class="done-title" id="doneTitle">压缩完成</div>
+            <div class="done-sub" id="doneSub">已压到目标大小以下</div>
+
+            <div class="compare">
+              <div class="compare-box before">
+                <div class="cmp-val" id="cmpBefore">—</div>
+                <div class="cmp-label">原始</div>
+              </div>
+              <div class="compare-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+              <div class="compare-box after">
+                <div class="cmp-val" id="cmpAfter">—</div>
+                <div class="cmp-label">压缩后</div>
+              </div>
+            </div>
+
+            <div class="reduction" id="reduction">—</div>
+
+            <div class="verify-line" id="verifyLine"></div>
+
+            <div class="result-actions">
+              <button class="download-btn" id="downloadBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="downloadLabel">下载压缩文档</span>
+              </button>
+              <button class="again-btn" id="againBtn">再压一个</button>
+            </div>
+          </div>
+
+          <div class="error-state" id="errorState" hidden>
+            <div class="error-icon">!</div>
+            <div class="error-title">压缩失败</div>
+            <div class="error-msg" id="errorMsg">—</div>
+            <button class="again-btn" id="errorAgain">重试</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>OnePost · MIT License</span>
+        <span class="footer-sep">·</span>
+        <span>本地处理，文件不出你的服务器</span>
+      </footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

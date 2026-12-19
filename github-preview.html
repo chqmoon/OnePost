@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnePost · 仓库主页范本（离线对照）</title>
+<style>
+:root{
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --foreground:#1f2328;
+  --muted-foreground:#656d76;
+  --border:#d0d7de;
+  --status-info:#0969da;
+  --status-info-surface:#ddf4ff;
+  --card:#ffffff;
+  --muted:#f6f8fa;
+  --code-bg:#f6f8fa;
+  --ok:#1a7f37;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:#f6f8fa;color:#1f2328;padding:24px;font-family:var(--font-sans);font-size:13px;line-height:1.6;}
+.wrap{max-width:1160px;margin:0 auto;}
+.banner{background:#fff8c5;border:1px solid #d4a72c;border-radius:6px;padding:8px 14px;margin-bottom:16px;font-size:12px;color:#633c01;}
+a{color:var(--status-info);text-decoration:none;}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill{border:0.5px solid var(--border);border-radius:999px;padding:0 8px;font-size:12px;color:var(--muted-foreground);line-height:19px;}
+.tab{padding:8px 10px;font-size:13px;color:var(--muted-foreground);border-bottom:2px solid transparent;white-space:nowrap;}
+.tab.on{color:var(--foreground);font-weight:600;border-bottom-color:#fd8c73;}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;margin-top:16px;align-items:start;}
+.topic{background:var(--status-info-surface);color:var(--status-info);border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap;}
+.card{border:0.5px solid var(--border);border-radius:6px;background:var(--card);padding:18px 22px;}
+
+/* README 渲染样式 */
+.readme h1{font-size:24px;font-weight:600;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.readme h2{font-size:18px;font-weight:600;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.readme h3{font-size:15px;font-weight:600;margin:16px 0 8px;}
+.readme p{margin:8px 0;}
+.readme blockquote{margin:10px 0;padding:2px 14px;border-left:4px solid var(--border);color:var(--muted-foreground);font-size:14px;}
+.readme ul{margin:6px 0;padding-left:24px;}
+.readme li{margin:4px 0;}
+.readme strong{font-weight:600;}
+.readme code{background:rgba(175,184,193,0.2);border-radius:4px;padding:1px 5px;font-family:var(--font-mono);font-size:12px;}
+.readme pre{background:var(--code-bg);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:8px 0 12px;}
+.readme pre code{background:none;padding:0;font-size:12px;line-height:1.5;white-space:pre;}
+.readme table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;}
+.readme th,.readme td{border:1px solid var(--border);padding:5px 9px;text-align:left;}
+.readme th{background:var(--muted);font-weight:600;}
+.readme .task{list-style:none;padding-left:2px;}
+.readme .task li{margin:3px 0;}
+.readme .done{color:var(--ok);}
+.readme hr{border:0;border-top:1px solid var(--border);margin:18px 0;}
+.side-title{font-size:14px;font-weight:600;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.side-desc{font-size:12px;color:var(--muted-foreground);margin:0 0 12px;}
+.side-meta{font-size:12px;color:var(--muted-foreground);border-top:1px solid var(--border);padding-top:10px;margin-top:14px;}
+.side-meta div{padding:3px 0;}
+.topic-note{font-size:11px;color:var(--muted-foreground);margin-top:7px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="banner">离线对照范本 · 纯中文版 · 内容与仓库当前 README.md 一致（成品定位 · 成品镜像）</div>
+
+<div class="row" style="margin-bottom:8px">
+  <span style="font-size:16px"><a href="#">Stark-C</a> <span style="color:var(--muted-foreground)">/</span> <a href="#" style="font-weight:600">OnePost</a></span>
+  <span class="pill">公开</span>
+  <span style="flex:1"></span>
+  <button style="font-size:12px;padding:3px 10px">关注</button>
+  <button style="font-size:12px;padding:3px 10px">星标</button>
+  <button style="font-size:12px;padding:3px 10px">复刻</button>
+</div>
+<div class="row" style="border-bottom:1px solid var(--border);gap:2px">
+  <span class="tab on">代码</span><span class="tab">问题</span><span class="tab">拉取请求</span><span class="tab">操作</span><span class="tab">项目</span><span class="tab">维基</span><span class="tab">安全</span><span class="tab">洞察</span>
+</div>
+
+<div class="grid">
+
+  <!-- 左栏：README 完整渲染 -->
+  <div class="card readme">
+    <h1>OnePost</h1>
+    <blockquote>从 Markdown 到可发布稿件：一条属于你自己的内容预处理流水线。</blockquote>
+    <p>OnePost 是一个自托管的内容预处理工具。它以 Markdown 为写作源头，把「图片优化 → 格式转换 → 发布预备」串成一条可编排的流水线。</p>
+    <p>目前已实现两个工位：</p>
+    <ul>
+      <li><strong>智能文档压缩</strong>：给一个 docx 和目标大小，用自适应算法在最大化保留画质的前提下压到目标体积以内；</li>
+      <li><strong>Markdown → docx 转换</strong>：自动下载图床图片、用 pandoc 无损嵌入，支持「无损转换」与「压缩到目标」两种模式。</li>
+    </ul>
+    <p>所有处理都在本地 / 容器内完成，不依赖任何外部 API 或大模型。</p>
+
+    <h2>功能特性</h2>
+    <ul>
+      <li><strong>目标驱动压缩</strong>：不是固定 quality，而是在目标体积约束下搜索最优质量，分类处理照片 / 截图 / 透明图 / GIF，压完更大则保留原图</li>
+      <li><strong>双模式转换</strong>：无损转换（原图直嵌、零画质损失）/ 压缩到指定大小</li>
+      <li><strong>GIF 保动画</strong>：全程保留动图帧</li>
+      <li><strong>Web UI + REST API</strong>：暗色 / 明亮双主题，零构建依赖</li>
+      <li><strong>自托管、隐私优先</strong>：文件不出本机，仅 Markdown 图床图片需要联网下载</li>
+    </ul>
+
+    <h2>快速开始</h2>
+    <h3>方式一：Docker Compose（推荐）</h3>
+    <p>需要一台装有 Docker 的机器（NAS、服务器或 PC 均可）。镜像已发布在 Docker Hub，无需本地构建。</p>
+    <p>1. 准备目录：</p>
+    <pre><code>mkdir -p ./onepost/uploads ./onepost/results
+chmod -R 755 ./onepost</code></pre>
+    <p>2. 新建 <code>docker-compose.yml</code>（把 <code>stark324</code> 换成你的镜像命名空间）：</p>
+    <pre><code>services:
+  onepost:
+    image: stark324/onepost:latest
+    container_name: onepost
+    ports:
+      - "8188:8000"        # 左边端口可按需修改
+    volumes:
+      - ./onepost/uploads:/app/uploads
+      - ./onepost/results:/app/results
+    environment:
+      - ONPOST_UPLOAD_DIR=/app/uploads
+      - ONPOST_RESULT_DIR=/app/results
+      - TZ=Asia/Shanghai
+    restart: unless-stopped</code></pre>
+    <p>3. 启动：</p>
+    <pre><code>docker compose up -d</code></pre>
+    <p>4. 浏览器打开 <code>http://&lt;你的主机IP&gt;:8188</code>，右上角显示「服务在线」即成功。访问 <code>/docs</code> 可查看交互式 API 文档。</p>
+    <blockquote>若想自己构建镜像，把上面 <code>image:</code> 一行换成 <code>build: .</code>，启动命令改为 <code>docker compose up -d --build</code>。部署细节与排错见 DEPLOY.md。</blockquote>
+
+    <h3>方式二：本地开发</h3>
+    <pre><code>cd backend
+python -m venv .venv &amp;&amp; source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app:app --reload --port 8000</code></pre>
+    <p>需要 Python 3.11+。pandoc 由 <code>pypandoc-binary</code> 提供，无需单独安装。</p>
+
+    <h2>使用说明</h2>
+    <p><strong>docx 压缩</strong>：上传 docx → 设定目标大小 → 下载压缩结果。</p>
+    <p><strong>Markdown 转换</strong>：上传 md → 选择转换方式 → 下载 docx。</p>
+    <ul>
+      <li>无损转换：图床图片原样嵌入，体积取决于图片本身</li>
+      <li>压缩到目标：生成 docx 后若超过目标，自动调用压缩引擎压到目标内</li>
+    </ul>
+    <p>上传文件与结果文件同名，便于辨认。</p>
+
+    <h2>REST API</h2>
+    <table>
+      <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>GET</td><td><code>/api/health</code></td><td>健康检查</td></tr>
+        <tr><td>POST</td><td><code>/api/analyze</code></td><td>上传 docx，返回体积与图片画像</td></tr>
+        <tr><td>POST</td><td><code>/api/compress</code></td><td>上传 docx + 目标大小，返回压缩文件</td></tr>
+        <tr><td>POST</td><td><code>/api/analyze-md</code></td><td>上传 md，返回图片数量与原图预估体积</td></tr>
+        <tr><td>POST</td><td><code>/api/convert-md</code></td><td>上传 md，转换并按需压缩</td></tr>
+        <tr><td>GET</td><td><code>/api/job/{id}</code></td><td>轮询任务进度</td></tr>
+        <tr><td>GET</td><td><code>/api/download/{id}</code></td><td>下载结果文档</td></tr>
+      </tbody>
+    </table>
+    <p>详见 <code>/docs</code> 的 Swagger 文档。</p>
+
+    <h2>技术栈</h2>
+    <ul>
+      <li>后端：Python 3.11+ / FastAPI / Pillow / pandoc（pypandoc-binary，自带静态二进制）</li>
+      <li>前端：原生 HTML + CSS + JS（零构建依赖，轻量好维护）</li>
+      <li>部署：Docker 镜像（Docker Hub 可直接拉取），单端口</li>
+    </ul>
+
+    <h2>隐私说明</h2>
+    <p>文件处理、图片压缩与格式转换全部在本地 / 容器内完成，不外传、不调用任何外部 API 或大模型。唯一的网络出口是 Markdown 模式下载图床图片；docx 压缩模式可完全离线使用。base64 内联图或纯文字 md 也可离线转换。</p>
+
+    <hr>
+    <p style="color:var(--muted-foreground);font-size:12px">MIT © Stark-C</p>
+  </div>
+
+  <!-- 右栏：About -->
+  <div>
+    <h2 class="side-title">关于</h2>
+    <p class="side-desc">自托管内容预处理工具：Markdown 转 docx（图床图片自动下载，无损 / 压缩双模式）+ docx 目标体积智能压缩。本地处理、隐私优先，Docker 一键部署，带 Web UI 与 REST API。</p>
+    <div class="row" style="gap:5px">
+      <span class="topic">markdown</span><span class="topic">docx</span><span class="topic">self-hosted</span><span class="topic">docker</span><span class="topic">python</span><span class="topic">fastapi</span><span class="topic">pandoc</span><span class="topic">image-compression</span><span class="topic">content-pipeline</span><span class="topic">web-ui</span><span class="topic">local-first</span><span class="topic">privacy</span><span class="topic">publishing</span><span class="topic">content-creation</span><span class="topic">blogger</span><span class="topic">rest-api</span><span class="topic">compression</span><span class="topic">image-processing</span>
+    </div>
+    <div class="topic-note">话题标签按 GitHub 惯例使用英文关键词</div>
+    <div class="side-meta">
+      <div><a href="#">自述文件</a></div>
+      <div style="font-weight:600;color:var(--foreground)">MIT 许可证</div>
+      <div>活动</div>
+      <div>0 星标 · 0 关注 · 0 复刻</div>
+    </div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>

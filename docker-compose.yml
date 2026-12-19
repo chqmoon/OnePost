@@ -1,0 +1,14 @@
+services:
+  onepost:
+    image: stark324/onepost:latest
+    container_name: onepost
+    ports:
+      - "8188:8000"          # 左边宿主端口可按需修改
+    volumes:
+      - ./onepost/uploads:/app/uploads
+      - ./onepost/results:/app/results
+    environment:
+      - ONPOST_UPLOAD_DIR=/app/uploads
+      - ONPOST_RESULT_DIR=/app/results
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
